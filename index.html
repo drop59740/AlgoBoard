@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AlgoBoard — чертёж алгоритма для робота</title>
+<meta name="theme-color" content="#f8f5ed">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app" class="shell"></main>
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+<div id="sheet-root" class="sheet-root" hidden></div>
+<div id="confirm-root" class="confirm-root" hidden></div>
+
+<script type="application/json" id="knowledge">
+{
+  "version": 1,
+  "boards": {
+    "arduino-uno": {
+      "name": "Arduino Uno", "languages": ["cpp"], "logicLevel": "5V",
+      "pins": [
+        {"id":"D2","label":"D2","modes":["digital"]},{"id":"D3","label":"D3","modes":["digital","pwm"]},
+        {"id":"D4","label":"D4","modes":["digital"]},{"id":"D5","label":"D5","modes":["digital","pwm"]},
+        {"id":"D6","label":"D6","modes":["digital","pwm"]},{"id":"D7","label":"D7","modes":["digital"]},
+        {"id":"D8","label":"D8","modes":["digital"]},{"id":"D9","label":"D9","modes":["digital","pwm"]},
+        {"id":"D10","label":"D10","modes":["digital","pwm"]},{"id":"D11","label":"D11","modes":["digital","pwm"]},
+        {"id":"A0","label":"A0","modes":["analog","digital"]},{"id":"A1","label":"A1","modes":["analog","digital"]},
+        {"id":"A2","label":"A2","modes":["analog","digital"]},{"id":"A3","label":"A3","modes":["analog","digital"]},
+        {"id":"A4","label":"A4/SDA","modes":["analog","digital","i2c"]},{"id":"A5","label":"A5/SCL","modes":["analog","digital","i2c"]}
+      ]
+    },
+    "arduino-nano": {
+      "name": "Arduino Nano", "languages": ["cpp"], "logicLevel": "5V",
+      "pins": [
+        {"id":"D2","label":"D2","modes":["digital"]},{"id":"D3","label":"D3","modes":["digital","pwm"]},
+        {"id":"D4","label":"D4","modes":["digital"]},{"id":"D5","label":"D5","modes":["digital","pwm"]},
+        {"id":"D6","label":"D6","modes":["digital","pwm"]},{"id":"D7","label":"D7","modes":["digital"]},
+        {"id":"D8","label":"D8","modes":["digital"]},{"id":"D9","label":"D9","modes":["digital","pwm"]},
+        {"id":"A0","label":"A0","modes":["analog","digital"]},{"id":"A1","label":"A1","modes":["analog","digital"]},
+        {"id":"A4","label":"A4/SDA","modes":["analog","digital","i2c"]},{"id":"A5","label":"A5/SCL","modes":["analog","digital","i2c"]}
+      ]
+    },
+    "esp32-devkit": {
+      "name": "ESP32 DevKit", "languages": ["cpp","micropython"], "logicLevel": "3.3V",
+      "pins": [
+        {"id":"GPIO2","label":"GPIO2","modes":["digital","pwm","adc"]},{"id":"GPIO4","label":"GPIO4","modes":["digital","pwm","adc"]},
+        {"id":"GPIO5","label":"GPIO5","modes":["digital","pwm"]},{"id":"GPIO13","label":"GPIO13","modes":["digital","pwm"]},
+        {"id":"GPIO14","label":"GPIO14","modes":["digital","pwm"]},{"id":"GPIO15","label":"GPIO15","modes":["digital","pwm"]},
+        {"id":"GPIO18","label":"GPIO18","modes":["digital","pwm","spi"]},{"id":"GPIO21","label":"GPIO21/SDA","modes":["digital","i2c"]},
+        {"id":"GPIO22","label":"GPIO22/SCL","modes":["digital","i2c"]},{"id":"GPIO23","label":"GPIO23","modes":["digital","pwm","spi"]},
+        {"id":"GPIO25","label":"GPIO25","modes":["digital","pwm","adc"]},{"id":"GPIO26","label":"GPIO26","modes":["digital","pwm","adc"]}
+      ]
+    },
+    "rpi-pico": {
+      "name": "Raspberry Pi Pico", "languages": ["cpp","micropython"], "logicLevel": "3.3V",
+      "pins": [
+        {"id":"GP0","label":"GP0","modes":["digital","pwm","adc"]},{"id":"GP1","label":"GP1","modes":["digital","pwm","adc"]},
+        {"id":"GP2","label":"GP2","modes":["digital","pwm","adc"]},{"id":"GP4","label":"GP4","modes":["digital","pwm","i2c"]},
+        {"id":"GP5","label":"GP5","modes":["digital","pwm","i2c"]},{"id":"GP6","label":"GP6","modes":["digital","pwm","i2c"]},
+        {"id":"GP8","label":"GP8","modes":["digital","pwm","spi"]},{"id":"GP9","label":"GP9","modes":["digital","pwm","spi"]},
+        {"id":"GP10","label":"GP10","modes":["digital","pwm","spi"]},{"id":"GP12","label":"GP12","modes":["digital","pwm","i2c"]},
+        {"id":"GP14","label":"GP14","modes":["digital","pwm"]},{"id":"GP15","label":"GP15","modes":["digital","pwm"]},
+        {"id":"GP26","label":"GP26/ADC0","modes":["digital","adc","pwm"]},{"id":"GP27","label":"GP27/ADC1","modes":["digital","adc","pwm"]}
+      ]
+    }
+  },
+  "languages": {
+    "cpp": {"name":"C++ (Arduino)","env":"Arduino IDE / PlatformIO"},
+    "micropython": {"name":"MicroPython","env":"Thonny / ampy"}
+  }
+}
+</script>
+<script src="script.js" defer></script>
+</body>
+</html>
